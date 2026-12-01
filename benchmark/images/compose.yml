@@ -12,7 +12,7 @@
 # none of them (built-in datasources only, readiness checked from the VM).
 services:
   grafana:
-    image: docker.io/grafana/grafana:13.3.1-distroless-slim@sha256:c18a355197217a972f5e05c42894be0528c862061b1a21c9aabaeaf43d161a34
+    image: docker.io/grafana/grafana:13.3.2-distroless-slim@sha256:1725b68be6b62d7e81c8bee7829b26775b74126647c3d1b19029add4050cb8c5
   prometheus:
     image: docker.io/prom/prometheus:v3.16.0@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06
   pyroscope:
