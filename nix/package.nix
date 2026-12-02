@@ -49,7 +49,7 @@ maven.buildMavenPackage {
   # Fixed-output hash of the maven dependency set. Regenerate with `make nix-hash` whenever the
   # pom changes; the nix CI job fails the PR if it drifts and prints the expected hash in its
   # job summary.
-  mvnHash = "sha256-iH5KpFnDhma5erBFifrQiwfEySWvG9paD1gALbtqIws=";
+  mvnHash = "sha256-U9c1itSEhjJQ5UiXd9zBDMEe+PLOescNeuKjJwyXycI=";
 
   nativeBuildInputs = [ makeWrapper ];
 
