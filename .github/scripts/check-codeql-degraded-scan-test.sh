@@ -10,8 +10,8 @@
 # is never a pass.
 #
 # The fixtures are synthetic. No file here was written by CodeQL. The sound
-# fixture carries the ids the checker printed for the scan of pull request
-# #1089, which is the one real scan it has read. The refusals have only ever
+# fixture carries the ids the checker printed for the first manual-build scan,
+# on pull request #1105. The refusals have only ever
 # fired here, on ids taken from CodeQL's sources and from the names the
 # 2026-11-25 scan of main printed in its log.
 #
@@ -29,7 +29,7 @@ trap 'rm -rf "${WORK}"' EXIT
 
 SARIF="${WORK}/java.sarif"
 
-MODE_ACTIVE="java/autobuilder/buildless/mode-active"
+CONTROL="java/extractor/summary"
 JAR_FETCH_FAILED="java/extractor/buildless/jar-fetch-failed"
 FETCHES_FAILED="java/extractor/buildless/suggested-classpath-fetches-failed"
 TRANSFER_EXCEPTION="java/autobuilder/buildless/depgraph-maven-plugin-transfer-exception"
@@ -38,19 +38,15 @@ DATABASE_QUALITY="java/diagnostic/database-quality"
 failures=0
 passes=0
 
-# The ids in the SARIF of the sound scan of pull request #1089, once each. The
-# real file carries 31 extraction errors and one extracted-file entry per source.
+# The ids in the SARIF of the first manual-build scan, on pull request #1105,
+# once each. The real file carries one extracted-file entry per source and two
+# extractor summaries.
 HEALTHY="codeql-action/bundle-download-telemetry
 codeql-action/git-version-telemetry
 codeql-action/overlay-disabled
 codeql-action/zstd-availability
-java/autobuilder/buildless/complete
-java/autobuilder/buildless/depgraph-provided-by-maven
-java/autobuilder/buildless/jdk-system-default
-${MODE_ACTIVE}
-java/autobuilder/buildless/using-build-tool-advice
-java/diagnostics/extraction-errors
-java/diagnostics/successfully-extracted-files"
+java/diagnostics/successfully-extracted-files
+${CONTROL}"
 
 # Writes a SARIF whose one invocation carries one notification per line of $1.
 # Each message names its own position, so a test can tell which were printed.
@@ -132,15 +128,15 @@ expect_silent_on() {
 # ---------------------------------------------------------------- passes
 
 write_sarif "${HEALTHY}"
-expect "a scan like the sound one of pull request 1089 passes" 0 "${SARIF}"
+expect "a scan like the sound one of pull request 1105 passes" 0 "${SARIF}"
 expect_mentions "the pass does not claim the scan was complete" "does not say every type was resolved"
-expect_mentions "the pass lists what the scan reported" "${MODE_ACTIVE}"
+expect_mentions "the pass lists what the scan reported" "${CONTROL}"
 
 # ---------------------------------------------------------------- refusals
 
 # The 2026-11-25 scan of main, with one diagnostic per jar, the summary and the
-# verdict. The eleven sound diagnostics come first, so the jar messages are
-# numbered from 12.
+# verdict. The six sound diagnostics come first, so the jar messages are
+# numbered from 7.
 write_sarif "${HEALTHY}
 $(times 49 "${JAR_FETCH_FAILED}")
 ${FETCHES_FAILED}
@@ -149,9 +145,9 @@ expect "the 2026-11-25 scan is refused" 1 "${SARIF}"
 expect_mentions "the refusal counts the jars" "${JAR_FETCH_FAILED} (49)"
 expect_mentions "the refusal names the summary diagnostic" "${FETCHES_FAILED} (1)"
 expect_mentions "the refusal names the verdict" "${DATABASE_QUALITY} (1)"
-expect_mentions "the refusal prints the first messages" "message 12 of ${JAR_FETCH_FAILED}"
-expect_mentions "the refusal prints up to the limit" "message 16 of ${JAR_FETCH_FAILED}"
-expect_silent_on "the refusal stops at the limit" "message 17 of ${JAR_FETCH_FAILED}"
+expect_mentions "the refusal prints the first messages" "message 7 of ${JAR_FETCH_FAILED}"
+expect_mentions "the refusal prints up to the limit" "message 11 of ${JAR_FETCH_FAILED}"
+expect_silent_on "the refusal stops at the limit" "message 12 of ${JAR_FETCH_FAILED}"
 expect_mentions "the refusal says what to do" "re-run the job"
 
 # Each id on its own, so no one of them is carried by another.
@@ -196,12 +192,12 @@ expect_mentions "the unreadable file is named" "is not SARIF this script can rea
 # What the SARIF looks like once the codeql-action stops including diagnostics.
 write_sarif ""
 expect "no diagnostics at all" 2 "${SARIF}"
-expect_mentions "the missing control is named" "${MODE_ACTIVE}"
+expect_mentions "the missing control is named" "${CONTROL}"
 
-# A scan in another build mode, or after CodeQL renamed the control.
+# A scan after CodeQL renamed the control.
 write_sarif "java/autobuilder/buildless/complete"
 expect "diagnostics without the control" 2 "${SARIF}"
-expect_mentions "the missing control is named" "${MODE_ACTIVE}"
+expect_mentions "the missing control is named" "${CONTROL}"
 # The ids that were found are what the next control id is chosen from.
 expect_mentions "the diagnostics found are listed" "java/autobuilder/buildless/complete"
 
