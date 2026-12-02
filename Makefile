@@ -67,6 +67,7 @@ help:
 	@echo "  release-lineage-test: Run the release lineage checker's fixture tests"
 	@echo "  build-cost-docs: Check a tree-build change updates its published cost figures; COST_BASE_REF=<ref>"
 	@echo "  build-cost-docs-test: Run the build-cost docs checker's fixture tests"
+	@echo "  codeql-build: Compile main and test sources for CodeQL to observe, without running tests"
 	@echo "  codeql-degraded-scan: Refuse a CodeQL scan that CodeQL reports as degraded; SARIF=<path to java.sarif>"
 	@echo "  codeql-degraded-scan-test: Run the degraded CodeQL scan checker's fixture tests"
 	@echo "  nix:          Build the flake package from source (requires Nix)"
@@ -476,6 +477,14 @@ build-cost-docs:
 .PHONY: build-cost-docs-test
 build-cost-docs-test:
 	@.github/scripts/check-build-cost-docs-test.sh
+
+# Run by codeql.yml between init and analyze, so CodeQL extracts what javac
+# compiles. Every jar then comes through Maven, and through the CI mirror when
+# MAVEN_ARGS names it. Buildless mode fetched jars from Central itself, which
+# no Maven setting reaches. test-compile keeps test sources in the scan.
+.PHONY: codeql-build
+codeql-build: deps-jar
+	mvn --batch-mode -DskipTests test-compile
 
 # Run by codeql.yml between the analysis and the upload. A scan that could not
 # download its dependency jars exits 0 and reports uses it cannot see as dead
