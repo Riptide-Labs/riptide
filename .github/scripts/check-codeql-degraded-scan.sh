@@ -119,7 +119,13 @@ if [ "$(count_of "${CONTROL_ID}")" -eq 0 ]; then
     "no longer scans with build-mode none, or CodeQL renamed the diagnostic. In all" \
     "three cases the ids in .github/scripts/check-codeql-degraded-scan.sh need" \
     "another look before this check can tell a degraded scan from a sound one." \
-    "${NOT_UPLOADING}"
+    "${NOT_UPLOADING}" \
+    "" \
+    "Diagnostics in ${SARIF}, by count:" \
+    "$(sort <<EOF | uniq -c
+${ids}
+EOF
+)"
 fi
 
 found=""

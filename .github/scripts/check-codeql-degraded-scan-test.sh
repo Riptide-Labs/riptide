@@ -202,6 +202,8 @@ expect_mentions "the missing control is named" "${MODE_ACTIVE}"
 write_sarif "java/autobuilder/buildless/complete"
 expect "diagnostics without the control" 2 "${SARIF}"
 expect_mentions "the missing control is named" "${MODE_ACTIVE}"
+# The ids that were found are what the next control id is chosen from.
+expect_mentions "the diagnostics found are listed" "java/autobuilder/buildless/complete"
 
 # ----------------------------------------------------------------- report
 
