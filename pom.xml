@@ -43,7 +43,7 @@
         <maxmind-db.version>4.2.0</maxmind-db.version>
         <maven-checkstyle-plugin.version>3.6.0</maven-checkstyle-plugin.version>
         <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
-        <versions-maven-plugin.version>2.25.2</versions-maven-plugin.version>
+        <versions-maven-plugin.version>2.25.3</versions-maven-plugin.version>
         <!-- Overrides Spring Boot's managed netty.version (4.2.15.Final), which governs every
              io.netty:netty-* module and otherwise leaves them a patch behind netty-all. 4.2.16.Final
              patches the Netty advisories in Scorecard alert #120 (GHSA-hpcc-26xq-25fv and 15 more). -->
@@ -92,7 +92,7 @@
             <dependency>
                 <groupId>at.yawk.lz4</groupId>
                 <artifactId>lz4-java</artifactId>
-                <version>1.14.1</version>
+                <version>1.15.0</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
