@@ -5,21 +5,24 @@
 
   CI only: resolves Central through the pkyrd cache, because Central rate-limits CI.
   Workflows pass this file through MAVEN_ARGS only when MVN_CACHE_TOKEN is set.
+  The id stays "central": Maven records each cached artifact's repository id, and the
+  cache: maven restore is shared with runs that have no token. maven_central is the
+  repository pom.xml declares, which mirrorOf central alone would not cover.
 -->
 <settings xmlns="http://maven.apache.org/SETTINGS/1.2.0"
           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
           xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.2.0 https://maven.apache.org/xsd/settings-1.2.0.xsd">
   <servers>
     <server>
-      <id>pkyrd-central</id>
+      <id>central</id>
       <username>ci</username>
       <password>${env.MVN_CACHE_TOKEN}</password>
     </server>
   </servers>
   <mirrors>
     <mirror>
-      <id>pkyrd-central</id>
-      <mirrorOf>central</mirrorOf>
+      <id>central</id>
+      <mirrorOf>central,maven_central</mirrorOf>
       <url>https://mvn.cdn.pkyrd.eu/central</url>
     </mirror>
   </mirrors>
