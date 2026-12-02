@@ -35,6 +35,9 @@ jobs:
           - Netflow9ParserFuzzTest
           - IpfixParserFuzzTest
           - SflowParserFuzzTest
+    env:
+      MVN_CACHE_TOKEN: ${{ secrets.MVN_CACHE_TOKEN }}
+      MAVEN_ARGS: ${{ secrets.MVN_CACHE_TOKEN != '' && format('-s {0}/.mvn/ci-settings.xml', github.workspace) || '' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

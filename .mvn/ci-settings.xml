@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Copyright 2026 Riptide Labs, <https://github.com/Riptide-Labs>
+  SPDX-License-Identifier: GPL-3.0-or-later
+
+  CI only: resolves Central through the pkyrd cache, because Central rate-limits CI.
+  Workflows pass this file through MAVEN_ARGS only when MVN_CACHE_TOKEN is set.
+-->
+<settings xmlns="http://maven.apache.org/SETTINGS/1.2.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.2.0 https://maven.apache.org/xsd/settings-1.2.0.xsd">
+  <servers>
+    <server>
+      <id>pkyrd-central</id>
+      <username>ci</username>
+      <password>${env.MVN_CACHE_TOKEN}</password>
+    </server>
+  </servers>
+  <mirrors>
+    <mirror>
+      <id>pkyrd-central</id>
+      <mirrorOf>central</mirrorOf>
+      <url>https://mvn.cdn.pkyrd.eu/central</url>
+    </mirror>
+  </mirrors>
+</settings>
