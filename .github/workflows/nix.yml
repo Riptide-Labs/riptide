@@ -42,8 +42,8 @@ jobs:
           make nix 2>&1 | tee nix-build.log
       # A stale mvnHash after a pom change is the usual failure here. For same-repo PRs (including
       # Dependabot's, which cannot touch nix/package.nix themselves) the corrected hash is pushed
-      # straight back to the PR branch; the push uses the NIX_MVNHASH_TOKEN fine-grained PAT because
-      # a GITHUB_TOKEN push would not re-trigger the required checks. Fork PRs and runs without the
+      # straight back to the PR branch; the commit uses the NIX_MVNHASH_TOKEN fine-grained PAT because
+      # a GITHUB_TOKEN commit would not re-trigger the required checks. Fork PRs and runs without the
       # secret fall back to surfacing the expected hash in the job summary — see #324. The job still
       # fails either way: the tree it tested had the stale hash; the pushed commit gets a fresh run.
       - name: Fix or explain a hash mismatch
@@ -69,12 +69,27 @@ jobs:
               echo "mvnHash on \`${HEAD_REF}\` is already \`${got}\`; this run tested a stale head." >> "${GITHUB_STEP_SUMMARY}"
               exit 1
             fi
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add nix/package.nix
-            git commit -m "build(nix): update mvnHash after pom change" \
-              -m "Auto-committed by the nix workflow after a fixed-output hash mismatch."
-            git push "https://x-access-token:${PUSH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/${HEAD_REF}"
+            # The commit is created through the API, not with git: main requires verified
+            # signatures, GitHub signs a createCommitOnBranch commit itself, and a commit made
+            # with git on the runner is unsigned and blocks the merge. expectedHeadOid makes the
+            # call fail if the branch moved since the fetch above.
+            jq -n \
+              --arg repo "${GITHUB_REPOSITORY}" \
+              --arg branch "${HEAD_REF}" \
+              --arg head "$(git rev-parse HEAD)" \
+              --arg contents "$(base64 -w0 nix/package.nix)" \
+              '{
+                query: "mutation($input: CreateCommitOnBranchInput!) { createCommitOnBranch(input: $input) { commit { oid } } }",
+                variables: {input: {
+                  branch: {repositoryNameWithOwner: $repo, branchName: $branch},
+                  expectedHeadOid: $head,
+                  message: {
+                    headline: "build(nix): update mvnHash after pom change",
+                    body: "Auto-committed by the nix workflow after a fixed-output hash mismatch."
+                  },
+                  fileChanges: {additions: [{path: "nix/package.nix", contents: $contents}]}
+                }}
+              }' | GH_TOKEN="${PUSH_TOKEN}" gh api graphql --input -
             {
               echo "### Stale mvnHash fixed automatically"
               echo "Pushed the corrected hash (\`${got}\`) to \`${HEAD_REF}\`. The new commit re-runs all checks; this failed run is superseded."
