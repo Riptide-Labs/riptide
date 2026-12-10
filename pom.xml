@@ -29,7 +29,7 @@
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <build-helper-maven-plugin.version>3.8.0</build-helper-maven-plugin.version>
+        <build-helper-maven-plugin.version>3.9.0</build-helper-maven-plugin.version>
         <caffeine.version>3.3.1</caffeine.version>
         <common-csv.version>1.14.1</common-csv.version>
         <dnsjava.version>3.7.1</dnsjava.version>
@@ -68,7 +68,7 @@
         <snmp4j-agent.version>3.10.1</snmp4j-agent.version>
         <spring-vault.version>4.1.2</spring-vault.version>
         <dropwizard-metrics.version>4.2.40</dropwizard-metrics.version>
-        <clickhouse.version>0.11.2</clickhouse.version>
+        <clickhouse.version>0.11.3</clickhouse.version>
         <jmh.version>1.37</jmh.version>
         <jacoco-maven-plugin.version>0.8.16</jacoco-maven-plugin.version>
         <testcontainers.version>2.0.5</testcontainers.version>
