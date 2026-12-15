@@ -20,4 +20,4 @@ services:
   victoriametrics:
     image: docker.io/victoriametrics/victoria-metrics:v1.157.0@sha256:322a7a92fdcc269280e9c38af94c83bc76827a31b792acbc60e44394e7f29c20
   nl6:
-    image: ghcr.io/labmonkeys-space/nl6:v0.40.2@sha256:d0bb5c0c8b7e7b74bea84e5e28c940263e0e1d14c0ddd7435205985e5bacd0dc
+    image: ghcr.io/labmonkeys-space/nl6:v0.41.0@sha256:f7e11a4874b76921085c0612bd26440bfa2fda4b18c4546084580a6b5a05cd5c
