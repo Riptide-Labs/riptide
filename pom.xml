@@ -5,7 +5,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.2.0</version>
+        <version>4.2.1</version>
         <relativePath/>
     </parent>
 
@@ -48,7 +48,7 @@
              io.netty:netty-* module and otherwise leaves them a patch behind netty-all. 4.2.16.Final
              patches the Netty advisories in Scorecard alert #120 (GHSA-hpcc-26xq-25fv and 15 more). -->
         <netty.version>4.2.22.Final</netty.version>
-        <pyroscope.version>2.9.2</pyroscope.version>
+        <pyroscope.version>2.10.0</pyroscope.version>
         <!-- Overrides Spring Boot's managed httpcore5.version (5.4.2). 5.4.3 patches the HTTP/1
              header-parsing DoS in Scorecard alert #120 (GHSA-hf6x-8p5f-cgmf). -->
         <httpcore5.version>5.4.3</httpcore5.version>
@@ -63,7 +63,7 @@
         <org-eclipse-persistence-moxy.version>5.0.2</org-eclipse-persistence-moxy.version>
         <resilience4j.version>2.4.0</resilience4j.version>
         <snmp4j.version>3.13.2</snmp4j.version>
-        <error-prone.version>2.53.0</error-prone.version>
+        <error-prone.version>2.54.0</error-prone.version>
         <spotbugs-maven-plugin.version>4.10.5.0</spotbugs-maven-plugin.version>
         <snmp4j-agent.version>3.10.1</snmp4j-agent.version>
         <spring-vault.version>4.1.2</spring-vault.version>
