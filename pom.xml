@@ -5,7 +5,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.2.0</version>
+        <version>4.2.1</version>
         <relativePath/>
     </parent>
 
@@ -39,7 +39,7 @@
         <java.version>25</java.version>
         <jetbrains-annotations.version>26.1.0</jetbrains-annotations.version>
         <lombok.version>1.18.48</lombok.version>
-        <mapstruct.version>1.6.3</mapstruct.version>
+        <mapstruct.version>1.7.0</mapstruct.version>
         <maxmind-db.version>4.2.0</maxmind-db.version>
         <maven-checkstyle-plugin.version>3.6.0</maven-checkstyle-plugin.version>
         <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
@@ -48,7 +48,7 @@
              io.netty:netty-* module and otherwise leaves them a patch behind netty-all. 4.2.16.Final
              patches the Netty advisories in Scorecard alert #120 (GHSA-hpcc-26xq-25fv and 15 more). -->
         <netty.version>4.2.22.Final</netty.version>
-        <pyroscope.version>2.9.2</pyroscope.version>
+        <pyroscope.version>2.10.0</pyroscope.version>
         <!-- Overrides Spring Boot's managed httpcore5.version (5.4.2). 5.4.3 patches the HTTP/1
              header-parsing DoS in Scorecard alert #120 (GHSA-hf6x-8p5f-cgmf). -->
         <httpcore5.version>5.4.3</httpcore5.version>
@@ -62,10 +62,10 @@
         <log4j2.version>2.25.5</log4j2.version>
         <org-eclipse-persistence-moxy.version>5.0.2</org-eclipse-persistence-moxy.version>
         <resilience4j.version>2.4.0</resilience4j.version>
-        <snmp4j.version>3.13.2</snmp4j.version>
-        <error-prone.version>2.53.0</error-prone.version>
+        <snmp4j.version>3.13.3</snmp4j.version>
+        <error-prone.version>2.54.0</error-prone.version>
         <spotbugs-maven-plugin.version>4.10.5.0</spotbugs-maven-plugin.version>
-        <snmp4j-agent.version>3.10.1</snmp4j-agent.version>
+        <snmp4j-agent.version>3.10.3</snmp4j-agent.version>
         <spring-vault.version>4.1.2</spring-vault.version>
         <dropwizard-metrics.version>4.2.40</dropwizard-metrics.version>
         <clickhouse.version>0.11.3</clickhouse.version>
@@ -92,7 +92,7 @@
             <dependency>
                 <groupId>at.yawk.lz4</groupId>
                 <artifactId>lz4-java</artifactId>
-                <version>1.16.0</version>
+                <version>1.17.0</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
